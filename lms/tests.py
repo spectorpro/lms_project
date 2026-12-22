@@ -71,12 +71,6 @@ class LessonCRUDTestCase(APITestCase):
         response = self.client.patch(self.update_url, {"title": "Правка модератора"})  # ← было detail_url
         self.assertEqual(response.status_code, 200)
 
-
-    def test_moderator_can_update(self):
-        self.client.force_authenticate(user=self.moderator)
-        response = self.client.patch(self.update_url, {"title": "Правка модератора"})
-        self.assertEqual(response.status_code, 200)
-
     def test_stranger_cannot_update(self):
         self.client.force_authenticate(user=self.other)
         response = self.client.patch(self.update_url, {"title": "Взлом"})  # ← было detail_url
@@ -91,7 +85,6 @@ class LessonCRUDTestCase(APITestCase):
         self.client.force_authenticate(user=self.other)
         response = self.client.delete(self.delete_url)  # ← было detail_url
         self.assertIn(response.status_code, (403, 404))
-
 
 
 class SubscriptionTestCase(APITestCase):
@@ -119,14 +112,6 @@ class SubscriptionTestCase(APITestCase):
         self.assertFalse(
             Subscription.objects.filter(user=self.user, course=self.course).exists()
         )
-
-    def test_toggle_twice_removes(self):
-        self.client.force_authenticate(user=self.user)
-        self.client.post(self.url, {"course_id": self.course.pk})
-        response = self.client.post(self.url, {"course_id": self.course.pk})
-        self.assertEqual(response.json()["message"], "подписка удалена")
-        self.assertEqual(Subscription.objects.count(), 0)
-
 
     def test_is_subscribed_true_in_course(self):
         self.client.force_authenticate(user=self.user)

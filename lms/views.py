@@ -24,8 +24,8 @@ from drf_spectacular.utils import (
     extend_schema_view,
     OpenApiResponse,
     OpenApiParameter,
-    inline_serializer,
 )
+
 
 @extend_schema_view(
     list=extend_schema(summary="Список курсов", description="Возвращает список курсов с пагинацией.",

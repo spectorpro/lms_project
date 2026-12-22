@@ -1,7 +1,7 @@
 from pathlib import Path
 import os
 from datetime import timedelta
-
+from celery.schedules import crontab
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -109,8 +109,6 @@ CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", "redis://redis:6379/0
 
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_ENABLE_UTC = False
-
-from celery.schedules import crontab
 
 CELERY_BEAT_SCHEDULE = {
     "block-inactive-users-daily": {

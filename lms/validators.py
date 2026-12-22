@@ -1,6 +1,4 @@
 from urllib.parse import urlparse
-
-from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
 ALLOWED_HOSTS = {"youtube.com", "www.youtube.com", "youtu.be", "m.youtube.com"}

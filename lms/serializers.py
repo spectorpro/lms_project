@@ -1,9 +1,8 @@
 from users.models import Payment
 from rest_framework import serializers
-from .models import Course, Lesson, Subscription
-from lms.validators import validate_video_url, VideoUrlValidator
+from lms.validators import VideoUrlValidator
 from lms.models import Subscription
-
+from .models import Lesson, Course
 
 
 class LessonSerializer(serializers.ModelSerializer):

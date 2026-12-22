@@ -49,6 +49,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return self.email
 
+
 class Payment(models.Model):
     CASH = 'cash'
     TRANSFER = 'transfer'
