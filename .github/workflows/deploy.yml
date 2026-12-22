@@ -34,16 +34,15 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Deploy to server
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: \${{ secrets.SSH_HOST }}
-          username: \${{ secrets.SSH_USER }}
-          key: \${{ secrets.SSH_PRIVATE_KEY }}
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd ~/lms_project
+            cd ~/myproject
             git pull origin main
             docker compose up -d --build
-            docker compose exec -T app python manage.py migrate
+            docker compose exec -T app python manage.py migrate --noinput
             docker compose exec -T app python manage.py collectstatic --noinput
