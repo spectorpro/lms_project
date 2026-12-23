@@ -20,6 +20,7 @@ celery = "^5.7.0"
 redis = "^8.2.0"
 psycopg = { version = "^3.2", extras = ["binary"] }
 psycopg2-binary = "^2.9.13"
+gunicorn = "^27.0.1"
 
 [tool.poetry.group.dev.dependencies]
 flake8 = "^7.0"
